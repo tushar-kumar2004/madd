@@ -1,0 +1,84 @@
+java
+
+package com.example.calculator;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    EditText et;
+    double first;
+    String op = "";
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        et = findViewById(R.id.et);
+    }
+
+    public void tap(View v) {
+        String key = ((Button) v).getText().toString();
+        try {
+            if (key.equals("C")) {
+                et.setText("");
+                op = "";
+            } else if ("+-*/".contains(key)) {
+                first = Double.parseDouble(et.getText().toString());
+                op = key;
+                et.setText("");
+            } else if (key.equals("=")) {
+                if (op.isEmpty()) return;
+                double second = Double.parseDouble(et.getText().toString());
+                double result = op.equals("+") ? first + second
+                              : op.equals("-") ? first - second
+                              : op.equals("*") ? first * second
+                              : first / second;
+                et.setText(String.valueOf(result));
+                op = "";
+            } else {
+                et.append(key);
+            }
+        } catch (NumberFormatException e) {
+            et.setText("");
+        }
+    }
+}
+----------------------------------
+.xml
+
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:columnCount="4"
+    android:padding="16dp"
+    android:fitsSystemWindows="true">
+
+    <EditText android:id="@+id/et" android:layout_columnSpan="4" android:layout_gravity="fill_horizontal"
+        android:gravity="end" android:textSize="36sp" android:hint="0" android:focusable="false"/>
+
+    <Button android:text="7" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="8" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="9" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="/" android:onClick="tap" android:layout_columnWeight="1"/>
+
+    <Button android:text="4" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="5" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="6" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="*" android:onClick="tap" android:layout_columnWeight="1"/>
+
+    <Button android:text="1" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="2" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="3" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="-" android:onClick="tap" android:layout_columnWeight="1"/>
+
+    <Button android:text="C" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="0" android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="." android:onClick="tap" android:layout_columnWeight="1"/>
+    <Button android:text="+" android:onClick="tap" android:layout_columnWeight="1"/>
+
+    <Button android:text="=" android:onClick="tap" android:layout_columnSpan="4" android:layout_gravity="fill_horizontal"/>
+</GridLayout>

@@ -1,0 +1,61 @@
+java
+
+package com.example.myapplication;
+
+import android.app.WallpaperManager;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+import java.io.IOException;
+import java.util.Timer;
+import java.util.TimerTask;
+
+public class MainActivity extends AppCompatActivity {
+    static Timer timer;
+    static int i = 0;
+    int[] images = {R.drawable.one, R.drawable.two, R.drawable.three,
+                    R.drawable.four, R.drawable.five};
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        findViewById(R.id.btn_click).setOnClickListener(v -> start());
+    }
+
+    void start() {
+        if (timer != null) return;  // already running
+        WallpaperManager wpm = WallpaperManager.getInstance(getApplicationContext());
+        timer = new Timer();
+        timer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                try {
+                    wpm.setResource(images[i]);
+                    i = (i + 1) % images.length;
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }, 0, 30000);  // every 30 seconds
+    }
+}
+------------------------------
+
+mainfest
+
+<uses-permission android:name="android.permission.SET_WALLPAPER" />
+-------------------------------
+
+xml
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <Button
+        android:id="@+id/btn_click"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Wallpaper" />
+</LinearLayout>

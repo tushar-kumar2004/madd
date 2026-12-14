@@ -1,0 +1,66 @@
+.java
+
+package com.example.counter;
+
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+    int count = 0;
+    Handler handler = new Handler(Looper.getMainLooper());
+    TextView tv;
+
+    Runnable task = new Runnable() {
+        @Override
+        public void run() {
+            tv.setText(String.valueOf(++count));
+            handler.postDelayed(this, 1000);  // repeat every second
+        }
+    };
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+        tv = findViewById(R.id.counter);
+
+        findViewById(R.id.btn_start).setOnClickListener(v -> {
+            handler.removeCallbacks(task);  // prevents double counting
+            count = 0;
+            task.run();
+        });
+
+        findViewById(R.id.btn_stop).setOnClickListener(v -> handler.removeCallbacks(task));
+    }
+}
+
+.xml
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/counter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textSize="64sp" />
+
+    <Button
+        android:id="@+id/btn_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Start" />
+
+    <Button
+        android:id="@+id/btn_stop"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Stop" />
+</LinearLayout>
